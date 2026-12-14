@@ -35,7 +35,7 @@
                     <i data-feather="chevron-down"></i>
                 </button>
                 <div class="dropdown-menu dropdown-menu-right" aria-labelledby="fleetng-user-menu">
-                    <a class="dropdown-item" href="{{ session('user_role') == 1 ? route('superadmin-page-account-settings') : route('page-account-settings') }}">
+                    <a class="dropdown-item" href="{{ (int) ($currentUser->user_type ?? 0) === 1 ? route('superadmin-page-account-settings') : route('page-account-settings') }}">
                         <i data-feather="settings"></i> Account settings
                     </a>
                     <div class="dropdown-divider"></div>

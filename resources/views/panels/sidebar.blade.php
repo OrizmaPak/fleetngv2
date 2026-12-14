@@ -1,5 +1,6 @@
 @php
     $configData = Helper::applClasses();
+    $role = (string) (Auth::user()->user_type ?? '');
 @endphp
 <div class="main-menu menu-fixed {{ $configData['theme'] === 'dark' ? 'menu-dark' : 'menu-light' }} menu-accordion menu-shadow"
     data-scroll-to-active="true">
@@ -29,7 +30,7 @@
             @if (isset($menuData[0]))
                 @foreach ($menuData[0]->menu as $menu)
                     @if (isset($menu->navheader))
-                        @if (in_array(session('user_role'), $menu->role))
+                        @if (in_array($role, $menu->role, true))
                             @if (Auth::user()->is_payment_user)
                                 @if ($menu->payment_user)
                                     <li class="navigation-header">
@@ -56,7 +57,7 @@
                                 $custom_id = $menu->id;
                             }
                         @endphp
-                        @if (in_array(session('user_role'), $menu->role))
+                        @if (in_array($role, $menu->role, true))
                             @if (Auth::user()->is_payment_user)
                                 @if ($menu->payment_user)
                                     <li class="nav-item {{ Route::current()->uri() === $menu->url ? 'active' : '' }} {{ $custom_classes }}"

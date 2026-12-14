@@ -1,6 +1,6 @@
 @php
-    $role = (string) session('user_role');
     $currentUser = Auth::user();
+    $role = (string) ($currentUser->user_type ?? '');
     $dashboardUrl = $role === '1' ? route('super-dashboard-analytics') : route('dashboard-analytics');
     if ($currentUser && $currentUser->is_payment_user) $dashboardUrl = route('trip-list');
 @endphp
