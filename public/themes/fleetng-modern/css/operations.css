@@ -40,6 +40,30 @@
 .fleetng-modern.fleetng-nav-collapsed .fleetng-sidebar-head .fleetng-nav-collapse { display:inline-grid!important; }
 .fleetng-modern.fleetng-nav-collapsed .fleetng-nav-collapse svg { transform:rotate(180deg); }
 .fleetng-modern .fleetng-validation-summary ul { padding-left:20px; }
+
+/* Keep the dashboard panels readable after the shared card reset above. */
+.fleetng-modern #dashboard-analytics { min-width:0; max-width:100%; }
+.fleetng-modern #dashboard-analytics .row { min-width:0; }
+.fleetng-modern #dashboard-analytics .row > [class*="col-"] { min-width:0; margin-bottom:20px; }
+.fleetng-modern #dashboard-analytics .card {
+  min-width:0;
+  height:auto;
+  border:1px solid var(--fleet-border);
+  border-radius:8px;
+  background:var(--fleet-card);
+  box-shadow:var(--fleet-shadow);
+  overflow:hidden;
+}
+.fleetng-modern #dashboard-analytics .card-header { padding:18px 20px; }
+.fleetng-modern #dashboard-analytics .card-body { min-width:0; padding:20px; }
+.fleetng-modern #dashboard-analytics .fleetng-chart-wrap { height:330px; min-height:0; }
+.fleetng-modern #dashboard-analytics .fleetng-chart-wrap canvas { max-width:100%; }
+.fleetng-modern #dashboard-analytics .fleetng-kpi,
+.fleetng-modern #dashboard-analytics .fleetng-finance-grid > * { min-width:0; }
+.fleetng-modern #dashboard-analytics .fleetng-finance-grid strong { overflow-wrap:anywhere; }
+@media(max-width:1199px) {
+  .fleetng-modern #dashboard-analytics .row > [class*="col-"] { margin-bottom:16px; }
+}
 @media(max-width:767px) {
   .fleetng-modern .app-content { padding-left:16px!important; padding-right:16px!important; }
   .fleetng-modern .content-body > .row, .fleetng-modern .content-body > section > .row { margin-left:0; margin-right:0; }
@@ -48,4 +72,16 @@
   .fleetng-modern .content-body h1 { font-size:25px; overflow-wrap:anywhere; }
   .fleetng-modern .form-horizontal .form-group > div { max-width:100%; }
   .fleetng-modern .content-body .btn { white-space:normal; }
+  .fleetng-modern #dashboard-analytics .fleetng-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .fleetng-modern #dashboard-analytics .fleetng-kpi { min-height:110px; padding:12px; gap:9px; }
+  .fleetng-modern #dashboard-analytics .fleetng-kpi-icon { width:32px; height:32px; flex-basis:32px; }
+  .fleetng-modern #dashboard-analytics .card-header,
+  .fleetng-modern #dashboard-analytics .card-body { padding:16px; }
+  .fleetng-modern #dashboard-analytics .fleetng-chart-wrap { height:280px; }
+}
+@media(max-width:480px) {
+  .fleetng-modern #dashboard-analytics .fleetng-kpi-grid { grid-template-columns:1fr; }
+  .fleetng-modern #dashboard-analytics .fleetng-kpi { min-height:0; }
+  .fleetng-modern #dashboard-analytics .fleetng-finance-grid,
+  .fleetng-modern #dashboard-analytics .fleetng-status-summary { grid-template-columns:1fr; }
 }
