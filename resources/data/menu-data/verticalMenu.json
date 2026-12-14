@@ -8,7 +8,7 @@
       "url": "/analytics",
       "id": "admin_analytics",
       "payment_user": false,
-      "role": ["1", "2", "3"]
+      "role": ["2", "3"]
     },
     {
       "url": "/client-list",
@@ -17,7 +17,7 @@
       "slug": "/client-list",
       "id": "merchant_client_list",
       "payment_user": false,
-      "role": ["1", "2", "3"]
+      "role": ["2", "3"]
     },
     {
       "url": "/driver-list",
@@ -26,7 +26,7 @@
       "slug": "/driver-list",
       "id": "admin_driver_list",
       "payment_user": false,
-      "role": ["1", "2", "3"]
+      "role": ["2", "3"]
     },
     {
       "url": "/location-list",
@@ -35,7 +35,7 @@
       "slug": "/location-list",
       "id": "admin_location_list",
       "payment_user": false,
-      "role": ["1", "2", "3"]
+      "role": ["2", "3"]
     },
     {
       "url": "/trip-list",
@@ -44,7 +44,7 @@
       "slug": "/trip-list",
       "id": "admin_trip_list",
       "payment_user": true,
-      "role": ["1", "2", "3", "5"]
+      "role": ["2", "3", "5"]
     },
     {
       "url": "/live-tracking",
@@ -53,7 +53,7 @@
       "slug": "/live-tracking",
       "id": "admin_live_tracking",
       "payment_user": false,
-      "role": ["1", "2", "3"]
+      "role": ["2", "3"]
     },
     {
       "url": "/map-history",
@@ -62,7 +62,7 @@
       "slug": "/map-history",
       "id": "admin_map_history",
       "payment_user": false,
-      "role": ["1", "2", "3"]
+      "role": ["2", "3"]
     },
     {
       "url": "/reports",
@@ -71,7 +71,7 @@
       "slug": "/reports",
       "id": "admin_reports",
       "payment_user": false,
-      "role": ["1", "2", "3"]
+      "role": ["2", "3"]
     },
     {
       "url": "/expenses",
@@ -80,13 +80,13 @@
       "slug": "/expenses",
       "id": "merchant_expenses",
       "payment_user": false,
-      "role": ["1", "2", "3"]
+      "role": ["2", "3"]
     },
     {
       "navheader": "Account Settings",
       "slug": "",
       "payment_user": true,
-      "role": ["1", "2", "3", "5"]
+      "role": ["2", "3", "5"]
     },
     {
       "url": "/account-settings",
@@ -94,7 +94,7 @@
       "icon": "settings",
       "slug": "/account-settings",
       "payment_user": true,
-      "role": ["1", "2", "3", "5"]
+      "role": ["2", "3", "5"]
     },
     {
       "url": "logout",
@@ -102,7 +102,88 @@
       "icon": "power",
       "slug": "logout",
       "payment_user": true,
-      "role": ["1", "2", "3", "5"]
+      "role": ["2", "3", "5"]
+    },
+    {
+      "name": "Dashboards",
+      "icon": "home",
+      "slug": "superadmin/analytics",
+      "url": "superadmin/analytics",
+      "id": "superadmin_analytics",
+      "payment_user": false,
+      "role": ["1"]
+    },
+    {
+      "url": "/client-list",
+      "name": "Clients",
+      "icon": "users",
+      "slug": "/client-list",
+      "id": "superadmin_client_list",
+      "payment_user": false,
+      "role": ["1"]
+    },
+    {
+      "url": "superadmin/merchant-list",
+      "name": "Merchant Management",
+      "icon": "user",
+      "slug": "superadmin/merchant-list",
+      "id": "superadmin_merchant_list",
+      "payment_user": false,
+      "role": ["1"]
+    },
+    {
+      "url": "superadmin/user-list",
+      "name": "User Management",
+      "icon": "user",
+      "slug": "superadmin/user-list",
+      "id": "superadmin_user_list",
+      "payment_user": false,
+      "role": ["1"]
+    },
+    {
+      "url": "/driver-list",
+      "name": "Driver Management",
+      "icon": "user",
+      "slug": "/driver-list",
+      "id": "superadmin_driver_list",
+      "payment_user": false,
+      "role": ["1"]
+    },
+    {
+      "name": "Pages",
+      "icon": "file-text",
+      "dropdown": "1",
+      "slug": "",
+      "url": "",
+      "submenu": [
+        {"url": "superadmin/pages/refund-policy", "name": "Refund Policy", "icon": "file", "slug": "superadmin/pages/refund-policy"},
+        {"url": "superadmin/pages/privacy-policy", "name": "Privacy Policy", "icon": "file", "slug": "superadmin/pages/privacy-policy"},
+        {"url": "superadmin/pages/terms-conditions", "name": "Terms & Conditions", "icon": "file", "slug": "superadmin/pages/terms-conditions"}
+      ],
+      "payment_user": false,
+      "role": ["1"]
+    },
+    {
+      "navheader": "Account Settings",
+      "slug": "",
+      "payment_user": false,
+      "role": ["1"]
+    },
+    {
+      "url": "superadmin/account-settings",
+      "name": "Change Password",
+      "icon": "settings",
+      "slug": "superadmin/account-settings",
+      "payment_user": false,
+      "role": ["1"]
+    },
+    {
+      "url": "logout",
+      "name": "Logout",
+      "icon": "power",
+      "slug": "logout",
+      "payment_user": false,
+      "role": ["1"]
     }
   ]
 }
