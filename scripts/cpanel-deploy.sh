@@ -46,5 +46,6 @@ if [ ! -f "$deploy_dir/vendor/autoload.php" ]; then
 fi
 
 cd "$deploy_dir"
+mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions storage/framework/views
 php artisan optimize:clear
 php artisan migrate --force
