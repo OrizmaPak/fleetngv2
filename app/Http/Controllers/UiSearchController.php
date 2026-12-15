@@ -27,6 +27,9 @@ class UiSearchController extends Controller
 
         $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $term) . '%';
         $user = $request->user();
+        foreach (['drivers.view', 'trips.view', 'clients.view'] as $permission) {
+            abort_unless(\App\Support\StaffPermissions::allows($user, $permission), 403);
+        }
         $role = (string) $user->user_type;
         $driverIds = $role === '1' ? null : collect($user->drivers_ids())->values();
 

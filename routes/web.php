@@ -46,7 +46,7 @@ Route::match(['get', 'post'], '/user-login', [SessionLoginController::class, 'pa
 Route::get('logout', [AuthenticationController::class, 'logout'])->name('logout');
 Route::match(['get', 'post'], 'forgot-password', [AuthenticationController::class, 'forgot_password'])->name('auth-forgot-password');
 Route::match(['get', 'post'], 'reset-password/{token}', [AuthenticationController::class, 'reset_password'])->name('auth-reset-password');
-Route::get('reports-api', [ReportController::class, 'report_api'])->middleware('auth');
+Route::get('reports-api', [ReportController::class, 'report_api'])->middleware(['auth', \App\Http\Middleware\StaffRouteAccess::class]);
 Route::get('ui/search', UiSearchController::class)->middleware('auth')->name('ui-search');
 
 Route::group(['namespace' => 'Admin', 'middleware' => ['auth', \App\Http\Middleware\StaffRouteAccess::class]], function () {
@@ -155,7 +155,7 @@ Route::group(['namespace' => 'Admin', 'middleware' => ['auth', \App\Http\Middlew
 Route::get('trip/{id}/invoice/pdf-download', [PaymentsController::class, 'trip_invoice_pdf_download'])->middleware(['auth', \App\Http\Middleware\StaffRouteAccess::class])->name('report_invoice_pdf_download'); // Trip invoice
 
 // GET Vehicle number
-Route::match(['get', 'post'], '/Vehicle/no', [DriverController::class, 'vehicle_no'])->name('vehicle-no')->middleware('auth');
+Route::match(['get', 'post'], '/Vehicle/no', [DriverController::class, 'vehicle_no'])->name('vehicle-no')->middleware(['auth', \App\Http\Middleware\StaffRouteAccess::class]);
 
 /* Super Admin panel pages routes starts here */
 
@@ -163,6 +163,10 @@ Route::match(['get', 'post'], '/superadmin', [SessionLoginController::class, 'su
 
 // SuperAdmin Routes
 Route::group(['prefix' => 'superadmin', 'namespace' => 'Superadmin', 'middleware' => ['auth', \App\Http\Middleware\StaffRouteAccess::class]], function () {
+
+  Route::get('access-control', [\App\Http\Controllers\StaffAccessController::class, 'index'])->name('staff-access.index');
+  Route::post('access-control/role', [\App\Http\Controllers\StaffAccessController::class, 'role'])->name('staff-access.role');
+  Route::post('access-control/assignment', [\App\Http\Controllers\StaffAccessController::class, 'assignment'])->name('staff-access.assignment');
 
   Route::get('analytics', [SuperAdminDashboardController::class, 'dashboardAnalytics'])->name('super-dashboard-analytics');
   Route::match(['get', 'post'], 'pages/refund-policy', [PolicyPageController::class, 'refund_policy']);

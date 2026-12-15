@@ -29,6 +29,8 @@
             {{-- Foreach menu item starts --}}
             @if (isset($menuData[0]))
                 @foreach ($menuData[0]->menu as $menu)
+                    @php $menuPermission = \App\Support\StaffPermissions::menuPermission($menu); @endphp
+                    @continue($menuPermission && !\App\Support\StaffPermissions::allows(Auth::user(), $menuPermission))
                     @if (isset($menu->navheader))
                         @if (in_array($role, $menu->role, true))
                             @if (Auth::user()->is_payment_user)
@@ -103,6 +105,9 @@
                 @endforeach
             @endif
             {{-- Foreach menu item ends --}}
+            @if($role === '1')
+                <li class="nav-item"><a href="{{ route('staff-access.index') }}"><i data-feather="shield"></i><span class="menu-title">Access Control</span></a></li>
+            @endif
         </ul>
     </div>
 </div>
