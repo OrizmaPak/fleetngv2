@@ -32,8 +32,6 @@ class StaffAccess
         if (in_array($method, ['forgot_password','admin_login','superadmin_login'], true)) return;
         $user = $request->user();
         self::staff($user);
-        $permission = StaffPermissions::forAction('\\'.self::apiControllerFor($method).'@'.$method, $method, 'POST');
-        if ($permission) abort_unless(StaffPermissions::allows($user, $permission), 403);
         if ($method === 'change_password') { abort_unless((int) $request->user_id === (int) $user->id, 403); return; }
         if (strpos($method, 'merchant') !== false) {
             if ($method === 'get_merchant_detail' && !$request->user_id) return;
@@ -60,15 +58,5 @@ class StaffAccess
             abort_unless($query->exists(),404);
         }
         if (!$read && !self::global($user) && $request->user_id) abort_unless((int)$request->user_id === (int)$user->id,403);
-    }
-
-    private static function apiControllerFor($method)
-    {
-        if (strpos($method, 'trip') !== false) return 'TripController';
-        if (strpos($method, 'driver') !== false) return 'DriverController';
-        if (strpos($method, 'pickup_location') !== false) return 'LocationController';
-        if (strpos($method, 'merchant') !== false) return 'MerchantController';
-        if (strpos($method, 'user') !== false) return 'UserController';
-        return '';
     }
 }

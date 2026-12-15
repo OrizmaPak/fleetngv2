@@ -15,15 +15,14 @@ class StaffRouteAccess
         StaffAccess::staff($user);
         $method = $request->route()->getActionMethod();
         $controller = $request->route()->getActionName();
-        $permission = \App\Support\StaffPermissions::forAction($controller, $method, $request->method());
-        if ($permission) abort_unless(\App\Support\StaffPermissions::allows($user, $permission), 403);
         if (strpos($controller,'Admin\\TrackingController@') !== false && !config('integrations.tracking_enabled')) {
             if ($request->ajax()) return response()->json(['message'=>'Tracking provider is not connected.','data'=>[]],503);
             return response()->view('admin.provider-unavailable');
         }
-        if ($request->is('superadmin/*')) abort_unless((int)$user->user_type === 1,403);
+        $lookup = in_array($method,['merchant_list_data','merchant_data','user_data'],true);
+        if ($request->is('superadmin/*') && !$lookup) abort_unless((int)$user->user_type === 1,403);
         if ($user->is_payment_user || (int)$user->user_type === 5) {
-            abort_unless(in_array($method,['trip_list','trip_list_detail','trip_list_detail_filter','trip_add','trip_detail','change_trip_driver','trip_confirm_pos','trip_bank_payment_received','bulk_trip_bank_payment_received','bulk_trip_pos_payment_received','payment_list','trip_invoice_pdf_download','view_driver','account_settings','change_password','send_sms_payment_alert_to_client'],true),403);
+            abort_unless(in_array($method,['trip_list','trip_list_detail','trip_list_detail_filter','trip_detail','trip_confirm_pos','trip_bank_payment_received','bulk_trip_bank_payment_received','bulk_trip_pos_payment_received','payment_list','trip_invoice_pdf_download','account_settings','change_password','send_sms_payment_alert_to_client'],true),403);
         }
         $id = $request->route('id');
         if (strpos($controller,'Admin\\DriverController@') !== false) {

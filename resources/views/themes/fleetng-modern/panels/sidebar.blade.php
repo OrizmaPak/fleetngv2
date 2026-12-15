@@ -20,11 +20,6 @@
             @foreach($menuData[0]->menu ?? [] as $menu)
                 @continue(!in_array($role, $menu->role ?? [], true))
                 @continue($currentUser && $currentUser->is_payment_user && empty($menu->payment_user))
-                @php $menuPermission = \App\Support\StaffPermissions::menuPermission($menu); @endphp
-                @continue($currentUser && $menuPermission && !\App\Support\StaffPermissions::allows($currentUser, $menuPermission))
-                @if($role === '1' && ($menu->url ?? '') === 'superadmin/account-settings')
-                    <li class="nav-item {{ request()->is('superadmin/access-control*') ? 'active' : '' }}"><a href="{{ route('staff-access.index') }}" class="d-flex align-items-center"><i data-feather="shield"></i><span class="menu-title">Access Control</span></a></li>
-                @endif
 
                 @if(isset($menu->navheader))
                     <li class="navigation-header"><span>{{ __('locale.' . $menu->navheader) }}</span></li>
