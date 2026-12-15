@@ -39,6 +39,20 @@
 .fleetng-modern.fleetng-nav-collapsed .fleetng-sidebar-head { flex-direction:column; padding:12px 0; gap:10px; }
 .fleetng-modern.fleetng-nav-collapsed .fleetng-sidebar-head .fleetng-nav-collapse { display:inline-grid!important; }
 .fleetng-modern.fleetng-nav-collapsed .fleetng-nav-collapse svg { transform:rotate(180deg); }
+
+/* Keep the template's menu-expanded rules from overriding the FleetNG shell. */
+@media (min-width: 1200px) {
+  body.fleetng-modern.vertical-layout.vertical-menu-modern .main-menu { width:var(--fleet-sidebar-width); }
+  body.fleetng-modern.vertical-layout.vertical-menu-modern.fleetng-nav-collapsed .main-menu { width:var(--fleet-sidebar-collapsed); }
+  body.fleetng-modern.fleetng-nav-collapsed .navigation-main > li > a svg { margin-right:0; }
+}
+@media (max-width: 1199.98px) {
+  body.fleetng-modern.vertical-layout.vertical-menu-modern .main-menu { width:min(288px, 86vw); }
+  body.fleetng-modern .fleetng-nav-collapse { display:none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fleetng-modern .main-menu, .fleetng-modern .header-navbar, .fleetng-modern .app-content, .fleetng-modern .footer { transition:none !important; }
+}
 .fleetng-modern .fleetng-validation-summary ul { padding-left:20px; }
 
 /* Keep the dashboard panels readable after the shared card reset above. */
