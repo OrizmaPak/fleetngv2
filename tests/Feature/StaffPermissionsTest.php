@@ -50,4 +50,16 @@ class StaffPermissionsTest extends TestCase
         $this->assertFalse(StaffPermissions::allows($staff, 'trips.delete'));
         $this->assertSame(2, DB::table('staff_access_audit')->count());
     }
+
+    public function test_role_permissions_remain_checked_after_editing()
+    {
+        $admin = User::create(['email'=>'role-owner@example.test','first_name'=>'Super','user_type'=>1,'is_active'=>1]);
+        $this->actingAs($admin)->post('/superadmin/access-control/role', ['name'=>'Operations','active'=>1,'permissions'=>['trips.view']])->assertRedirect();
+        $id = DB::table('staff_roles')->where('name','Operations')->value('id');
+        $this->post('/superadmin/access-control/role', ['id'=>$id,'name'=>'Operations','active'=>1,'permissions'=>['trips.view','drivers.view']])->assertRedirect();
+        $html = $this->get('/superadmin/access-control')->assertOk()->getContent();
+        $this->assertMatchesRegularExpression('/value="trips\\.view"\\s+checked/', $html);
+        $this->assertMatchesRegularExpression('/value="drivers\\.view"\\s+checked/', $html);
+        $this->assertDatabaseHas('staff_role_permissions', ['role_id'=>$id,'permission'=>'drivers.view']);
+    }
 }

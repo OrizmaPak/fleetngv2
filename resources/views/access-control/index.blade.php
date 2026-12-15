@@ -19,13 +19,13 @@
             <input type="hidden" name="id" value="{{ $role->id }}">
             <div class="access-fields"><label>Role name <input class="form-control" name="name" required value="{{ $role->name }}" placeholder="e.g. Dispatcher"></label>
             <label>Description <input class="form-control" name="description" value="{{ $role->description }}" placeholder="What is this role responsible for?"></label></div>
-            <label class="access-option"><input type="checkbox" name="active" value="1" @checked($role->active)> Role is active</label>
+            <label class="access-option"><input type="checkbox" name="active" value="1" {{ $role->active ? 'checked' : '' }}> Role is active</label>
             <p class="access-note">Select the permissions included in this role.</p><div class="access-grid">
             @foreach($catalog as $area=>$actions)
             <fieldset><legend class="h5">{{ ucfirst(str_replace('_',' ', $area)) }}</legend>
                 @foreach($actions as $action)
                 @php $key = $area.'.'.$action; $selected = ($rolePermissions[$role->id] ?? collect())->contains('permission', $key); @endphp
-                <label class="access-option"><input type="checkbox" name="permissions[]" value="{{ $key }}" @checked($selected)> {{ ucfirst($action) }}</label>
+                <label class="access-option"><input type="checkbox" name="permissions[]" value="{{ $key }}" {{ $selected ? 'checked' : '' }}> {{ ucfirst($action) }}</label>
                 @endforeach
             </fieldset>
             @endforeach
@@ -41,14 +41,14 @@
         <form class="access-form" method="POST" action="{{ route('staff-access.assignment') }}">@csrf
             <input type="hidden" name="user_id" value="{{ $staff->id }}">
             <label class="access-role-label">Assigned role <select class="form-control" name="role_id"><option value="">No role</option>
-                @foreach($roles as $role) @if($role->active)<option value="{{ $role->id }}" @selected($assignment && $assignment->role_id == $role->id)>{{ $role->name }}</option>@endif @endforeach
+                @foreach($roles as $role) @if($role->active)<option value="{{ $role->id }}" {{ $assignment && $assignment->role_id == $role->id ? 'selected' : '' }}>{{ $role->name }}</option>@endif @endforeach
             </select></label>
             <p class="access-note">Inherit follows the selected role. Allow grants an action; Deny removes it.</p><div class="access-grid">@foreach($catalog as $area=>$actions)
             <fieldset><legend class="h5">{{ ucfirst(str_replace('_',' ', $area)) }}</legend>
                 @foreach($actions as $action)
                 @php $key=$area.'.'.$action; $override=$staffOverrides[$key] ?? null; $value=$override ? ($override->allowed ? 'allow':'deny') : 'inherit'; @endphp
                 <label class="access-override">{{ ucfirst($action) }} <select name="overrides[{{ $key }}]">
-                    <option value="inherit" @selected($value === 'inherit')>Inherit</option><option value="allow" @selected($value === 'allow')>Allow</option><option value="deny" @selected($value === 'deny')>Deny</option>
+                    <option value="inherit" {{ $value === 'inherit' ? 'selected' : '' }}>Inherit</option><option value="allow" {{ $value === 'allow' ? 'selected' : '' }}>Allow</option><option value="deny" {{ $value === 'deny' ? 'selected' : '' }}>Deny</option>
                 </select></label>
                 @endforeach
             </fieldset>
