@@ -31,6 +31,9 @@
                 @foreach ($menuData[0]->menu as $menu)
                     @php $menuPermission = \App\Support\StaffPermissions::menuPermission($menu); @endphp
                     @continue($menuPermission && !\App\Support\StaffPermissions::allows(Auth::user(), $menuPermission))
+                    @if($role === '1' && ($menu->url ?? '') === 'superadmin/account-settings')
+                        <li class="nav-item {{ request()->is('superadmin/access-control*') ? 'active' : '' }}"><a href="{{ route('staff-access.index') }}" class="d-flex align-items-center"><i data-feather="shield"></i><span class="menu-title">Access Control</span></a></li>
+                    @endif
                     @if (isset($menu->navheader))
                         @if (in_array($role, $menu->role, true))
                             @if (Auth::user()->is_payment_user)
@@ -105,9 +108,6 @@
                 @endforeach
             @endif
             {{-- Foreach menu item ends --}}
-            @if($role === '1')
-                <li class="nav-item"><a href="{{ route('staff-access.index') }}"><i data-feather="shield"></i><span class="menu-title">Access Control</span></a></li>
-            @endif
         </ul>
     </div>
 </div>
