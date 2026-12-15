@@ -34,9 +34,13 @@
     </details>
     @endforeach
     </section><section class="access-section"><div class="access-section-header"><div><h3>Staff access</h3><p class="access-help">Assign a role, then adjust individual permissions where needed. Existing access remains until you save an assignment.</p></div><span class="access-badge">{{ $users->count() }} staff</span></div>
+    <label for="staff-search">Search staff by name or email</label>
+    <input id="staff-search" type="search" class="form-control mb-2" placeholder="Type a name or email" autocomplete="off">
+    <p id="staff-results" class="access-note" aria-live="polite"></p>
+    <div id="staff-list">
     @foreach($users as $staff)
     @php $assignment = $assignments[$staff->id] ?? null; $staffOverrides = ($overrides[$staff->id] ?? collect())->keyBy('permission'); @endphp
-    <details class="access-item">
+    <details class="access-item staff-item" data-search="{{ mb_strtolower(trim($staff->full_name . ' ' . $staff->email)) }}">
         <summary><span class="access-person">{{ $staff->full_name }}<br><span class="access-note">{{ $staff->email }}</span></span><span class="access-badge">{{ $assignment ? 'Assigned' : 'Existing access' }}</span></summary>
         <form class="access-form" method="POST" action="{{ route('staff-access.assignment') }}">@csrf
             <input type="hidden" name="user_id" value="{{ $staff->id }}">
@@ -57,6 +61,34 @@
         </form>
     </details>
     @endforeach
+    </div>
+    <nav aria-label="Staff list pages" class="d-flex align-items-center" style="gap:12px;margin-top:16px">
+        <button type="button" id="staff-prev" class="btn btn-outline-primary">Previous</button>
+        <span id="staff-page" aria-live="polite"></span>
+        <button type="button" id="staff-next" class="btn btn-outline-primary">Next</button>
+    </nav>
     </section>
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var items = Array.from(document.querySelectorAll('#staff-list .staff-item'));
+    var search = document.getElementById('staff-search'), previous = document.getElementById('staff-prev'), next = document.getElementById('staff-next');
+    var page = 1, pageSize = 10;
+    function render() {
+        var term = search.value.trim().toLocaleLowerCase();
+        var matches = items.filter(function (item) { return item.dataset.search.toLocaleLowerCase().includes(term); });
+        var pages = Math.max(1, Math.ceil(matches.length / pageSize));
+        page = Math.min(page, pages);
+        items.forEach(function (item) { item.hidden = true; });
+        matches.slice((page - 1) * pageSize, page * pageSize).forEach(function (item) { item.hidden = false; });
+        document.getElementById('staff-results').textContent = matches.length ? matches.length + ' staff found' : 'No staff found.';
+        document.getElementById('staff-page').textContent = 'Page ' + page + ' of ' + pages;
+        previous.disabled = page === 1; next.disabled = page === pages;
+    }
+    search.addEventListener('input', function () { page = 1; render(); });
+    previous.addEventListener('click', function () { page--; render(); });
+    next.addEventListener('click', function () { page++; render(); });
+    render();
+});
+</script>
 @endsection
