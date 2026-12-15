@@ -39,14 +39,15 @@
     <p id="staff-results" class="access-note" aria-live="polite"></p>
     <div id="staff-list">
     @foreach($users as $staff)
-    @php $assignment = $assignments[$staff->id] ?? null; $staffOverrides = ($overrides[$staff->id] ?? collect())->keyBy('permission'); @endphp
+    @php $assignment = $assignments[$staff->id] ?? null; $staffOverrides = ($overrides[$staff->id] ?? collect())->keyBy('permission'); $assignedRole = $assignment ? $roles->firstWhere('id', $assignment->role_id) : null; @endphp
     <details class="access-item staff-item" data-search="{{ mb_strtolower(trim($staff->full_name . ' ' . $staff->email)) }}">
-        <summary><span class="access-person">{{ $staff->full_name }}<br><span class="access-note">{{ $staff->email }}</span></span><span class="access-badge">{{ $assignment ? 'Assigned' : 'Existing access' }}</span></summary>
+        <summary><span class="access-person">{{ $staff->full_name }}<br><span class="access-note">{{ $staff->email }}</span></span><span class="access-badge">{{ $assignedRole ? $assignedRole->name . ($assignedRole->active ? '' : ' (inactive)') : ($assignment ? 'No role' : 'Existing access') }}</span></summary>
         <form class="access-form" method="POST" action="{{ route('staff-access.assignment') }}">@csrf
             <input type="hidden" name="user_id" value="{{ $staff->id }}">
-            <label class="access-role-label">Assigned role <select class="form-control" name="role_id"><option value="">No role</option>
-                @foreach($roles as $role) @if($role->active)<option value="{{ $role->id }}" {{ $assignment && $assignment->role_id == $role->id ? 'selected' : '' }}>{{ $role->name }}</option>@endif @endforeach
+            <label class="access-role-label">Assign role <select class="form-control" name="role_id"><option value="">No role</option>
+                @foreach($roles as $role) @if($role->active || ($assignment && $assignment->role_id == $role->id))<option value="{{ $role->id }}" {{ $assignment && $assignment->role_id == $role->id ? 'selected' : '' }} {{ !$role->active ? 'disabled' : '' }}>{{ $role->name }}{{ !$role->active ? ' (inactive — select an active role)' : '' }}</option>@endif @endforeach
             </select></label>
+            @if(!$roles->where('active', true)->count()) <p class="access-note">Create and activate a role above to assign it to staff.</p> @endif
             <p class="access-note">Inherit follows the selected role. Allow grants an action; Deny removes it.</p><div class="access-grid">@foreach($catalog as $area=>$actions)
             <fieldset><legend class="h5">{{ ucfirst(str_replace('_',' ', $area)) }}</legend>
                 @foreach($actions as $action)

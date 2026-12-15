@@ -46,6 +46,8 @@ class StaffPermissionsTest extends TestCase
         $id = DB::table('staff_roles')->where('name','Dispatcher')->value('id');
         $this->assertNotNull($id);
         $this->post('/superadmin/access-control/assignment', ['user_id'=>$staff->id,'role_id'=>$id,'overrides'=>['trips.delete'=>'deny']])->assertRedirect();
+        $html = $this->get('/superadmin/access-control')->assertOk()->getContent();
+        $this->assertMatchesRegularExpression('/<option value="'. $id .'"\s+selected\s*>Dispatcher<\/option>/', $html);
         $this->assertTrue(StaffPermissions::allows($staff, 'trips.view'));
         $this->assertFalse(StaffPermissions::allows($staff, 'trips.delete'));
         $this->assertSame(2, DB::table('staff_access_audit')->count());
