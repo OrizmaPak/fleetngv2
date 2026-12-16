@@ -31,7 +31,7 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header border-bottom">
-                        <h4 class="card-title">Edit Driver</h4>
+                        <h4 class="card-title">Edit Client</h4>
                         <a href="{{ route('client-list') }}" class="btn btn-outline-dark mr-1"><i
                                 data-feather='chevron-left'></i> Back</a>
                     </div>

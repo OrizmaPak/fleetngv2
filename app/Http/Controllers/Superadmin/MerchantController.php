@@ -46,7 +46,7 @@ class MerchantController extends Controller
   public function merchant_list_detail(Request $request)
   {
     if ($request->ajax()) { 
-      $data = User::where('user_type', 4)->orderBy('id', 'DESC')->get();
+      $data = User::where('user_type', 4)->when(in_array($request->input('isActive'), ['0', '1'], true), function ($query) use ($request) { $query->where('is_active', $request->input('isActive')); })->orderBy('id', 'DESC')->get();
       return Datatables::of($data)
         ->addIndexColumn()
 
@@ -279,6 +279,7 @@ class MerchantController extends Controller
 
       $params          = array('user_id' => $id);
       $user_details = FrontModel::callPostCurl($url, $params);
+      abort_unless(($user_details['success'] ?? false) && isset($user_details['data']), 404);
 
       $breadcrumbs = [
         ['link' => "/superadmin/analytics", 'name' => "Home"], ['link' => "/superadmin/merchant-list", 'name' => "Merchant Management"],  ['name' => "Edit Merchant"]
@@ -298,6 +299,7 @@ class MerchantController extends Controller
 
     $params          = array('user_id' => $id);
     $user_details = FrontModel::callPostCurl($url, $params);
+    abort_unless(($user_details['success'] ?? false) && isset($user_details['data']), 404);
 
     $breadcrumbs = [
       ['link' => "/superadmin/analytics", 'name' => "Home"], ['link' => "/superadmin/merchant-list", 'name' => "Merchant Management"],  ['name' => "View Merchant"]

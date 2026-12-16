@@ -65,8 +65,8 @@
           <input type="text" id="search_phone" placeholder="Search Phone" onkeyup="newUser();" class="form-control" style="width: 150px;">
           <select class="form-control" id="user_type" style="width: 150px;" onchange="newUser();">
             <option value="all">All Merchant</option>
-            <option value="1">Active</option>
-            <option value="0">Inactive</option>
+            <option value="1" {{ request('isActive') === '1' ? 'selected' : '' }}>Active</option>
+            <option value="0" {{ request('isActive') === '0' ? 'selected' : '' }}>Inactive</option>
           </select>
           <br><br><br>
           <a href="{{ route('add-merchant') }}" class="btn btn-success waves-effect waves-float waves-light"><i data-feather='plus'></i>&nbsp;Add New Merchant</a>
@@ -172,7 +172,8 @@
       "serverSide": true,
       "bLengthChange": false,
       "ajax": {
-        "url": "{{ route('merchant-list-detail') }}"
+        "url": "{{ route('merchant-list-detail') }}",
+        "data": function (data) { data.isActive = new URLSearchParams(window.location.search).get('isActive'); }
 
       },
       "columns": [

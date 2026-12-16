@@ -13,6 +13,15 @@ class StaffAccessTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_superadmin_can_open_inactive_merchant_and_filter_active_merchants()
+    {
+        $admin = User::create(['first_name'=>'Admin','email'=>'merchant-admin@example.test','user_type'=>1,'is_active'=>1]);
+        $inactive = User::create(['first_name'=>'Inactive','merchant_name'=>'Inactive fleet','email'=>'inactive-fleet@example.test','user_type'=>4,'is_active'=>0]);
+        User::create(['first_name'=>'Active','merchant_name'=>'Active fleet','email'=>'active-fleet@example.test','user_type'=>4,'is_active'=>1]);
+        $this->actingAs($admin)->get('/superadmin/merchant/edit/'.$inactive->id)->assertOk();
+        $this->get('/superadmin/merchant-list-detail?isActive=1', ['X-Requested-With'=>'XMLHttpRequest'])->assertOk()->assertSee('Active fleet')->assertDontSee('Inactive fleet');
+    }
+
     public function test_report_vehicle_filter_cannot_be_used_as_a_foreign_driver_id()
     {
         $user = User::create(['first_name'=>'Company','email'=>'report-own@example.test','user_type'=>3,'is_active'=>1]);

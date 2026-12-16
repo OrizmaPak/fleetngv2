@@ -902,7 +902,8 @@ class ApiController extends Controller
   public function get_merchant_detail(Request $request)
   {
     if ($request->user_id) {
-      $user = User::where('id', $request->user_id)->where('is_active', 1)->first();
+      $user = User::where('id', $request->user_id)->where('user_type', 4)
+        ->when((int) optional($request->user())->user_type !== 1, function ($query) { $query->where('is_active', 1); })->first();
 
 
       if (!$user) {
