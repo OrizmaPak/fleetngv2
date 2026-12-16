@@ -143,7 +143,7 @@ class ClientController extends Controller
             return redirect()->back()->with('fail', "Something went wrong!");  // validate the ADMIN role
         }
 
-        $client = Customer::where('id', $id)->first();
+        $client = Customer::findOrFail($id);
 
         if($request->isMethod('post')){
             $validate = [

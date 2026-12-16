@@ -54,3 +54,12 @@ Production checks used the signed-in superadmin account and read-only navigation
 - InterfaceRenderTest: 1 test, 1 assertion passed; this checks a collection of interface routes in an isolated test environment.
 
 These checks do not establish complete production functionality; outstanding checks are listed above.
+
+## Follow-up — 16 December 2026
+
+- Nglo PASS: Client search by email returns the matching client; sorting by full name returns ascending names. Merchant name search returns the matching merchant.
+- Nglo PASS: Merchant edit Cancel returns to Merchant Management after deployment of 422522b.
+- FOUND AND FIXED: Dashboard Active Users card opened a list with All User selected and no initial status filter. Both superadmin themes now pass the status to the superadmin list endpoint and select the matching status. Automated checks cover active and inactive results; production verification follows deployment.
+- FIXED: A missing client edit target now returns 404 instead of dereferencing a missing record.
+- ISOLATED PASS: Superadmin client editing persists changes; missing client returns 404. Merchant creation and editing persist changes; existing isolated checks cover merchant status and soft deletion and client status permissions. No live records were changed in these mutation tests.
+- STILL NOT VERIFIED ON PRODUCTION: actual create/edit submissions, status changes, deletion, and multi-page pagination. The production list has too few records for a multi-page check.

@@ -66,8 +66,8 @@
                             class="form-control" style="width: 150px;">
                         <select class="form-control" id="user_type" style="width: 150px;" onchange="newUser();">
                             <option value="all">All User</option>
-                            <option value="1">Active</option>
-                            <option value="0">Inactive</option>
+                            <option value="1" {{ request('isActive') === '1' ? 'selected' : '' }}>Active</option>
+                            <option value="0" {{ request('isActive') === '0' ? 'selected' : '' }}>Inactive</option>
                         </select>
                         <select class="form-control" id="role" style="width: 150px;" onchange="newUser();">
                             <option value="all">All User Types</option>
@@ -172,7 +172,8 @@
                 "serverSide": true,
                 "bLengthChange": false,
                 "ajax": {
-                    "url": "{{ route('user-list-detail') }}"
+                    "url": "{{ route('superadmin-user-list-detail') }}",
+                    "data": function (data) { data.isActive = new URLSearchParams(window.location.search).get('isActive'); }
 
                 },
                 "columns": [
@@ -239,7 +240,7 @@
                 "serverSide": true,
                 "bLengthChange": false,
                 "ajax": {
-                    "url": "{{ route('user-list-detail-filter') }}",
+                    "url": "{{ route('superadmin-user-list-detail-filter') }}",
                     data: {
                         "search_phone": search_phone,
                         "search_user": search_user,

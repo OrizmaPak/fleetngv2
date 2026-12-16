@@ -70,6 +70,18 @@ class FrontendMigrationTest extends TestCase
         $this->assertSoftDeleted('users', ['id' => $merchant->id]);
     }
 
+    public function test_superadmin_can_create_and_edit_a_merchant()
+    {
+        $super = $this->account(1);
+        $data = ['first_name'=>'Test', 'last_name'=>'Operator', 'merchant_name'=>'Test Fleet',
+            'merchant_address'=>'Test Street', 'email'=>'test-fleet@example.test', 'phone'=>'08012345678'];
+        $this->actingAs($super)->post('/superadmin/merchant/add', $data)->assertRedirect('/superadmin/merchant-list');
+        $merchant = User::where('email', $data['email'])->where('user_type', 4)->firstOrFail();
+        $data['merchant_name'] = 'Updated Fleet';
+        $this->post('/superadmin/merchant/edit/'.$merchant->id, $data)->assertRedirect('/superadmin/merchant-list');
+        $this->assertSame('Updated Fleet', $merchant->fresh()->merchant_name);
+    }
+
     public function test_company_user_cannot_read_another_users_trip_history()
     {
         $user = $this->account(3);

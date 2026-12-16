@@ -46,7 +46,10 @@ class UserController extends Controller
   public function user_list_detail(Request $request)
   {
     if ($request->ajax()) {
-      $data = User::where('user_type', 3)->orderBy('id', 'DESC')->get();
+      $data = User::where('user_type', 3)
+        ->when(in_array($request->input('isActive'), ['0', '1'], true), function ($query) use ($request) {
+          $query->where('is_active', $request->input('isActive'));
+        })->orderBy('id', 'DESC')->get();
       return Datatables::of($data)
         ->addIndexColumn()
 
@@ -120,7 +123,7 @@ class UserController extends Controller
 
     // $daterange;
 
-    $data = ApiModel::fetchAllUsers($name, $email, $phone, $user_type);
+    $data = ApiModel::fetchAllUsers($name, $email, $phone, $user_type, intval($request->role));
 
     return Datatables::of($data)
       ->addIndexColumn()

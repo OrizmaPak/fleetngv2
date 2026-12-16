@@ -15,6 +15,16 @@ use Tests\TestCase;
 
 class StaffSubmissionTest extends TestCase
 {
+    public function test_superadmin_can_edit_a_client_and_missing_client_returns_not_found()
+    {
+        $admin = \App\Models\User::create(['first_name'=>'Admin','email'=>'client-admin@example.test','user_type'=>1,'is_active'=>1]);
+        $client = \App\Models\Customer::create(['first_name'=>'Before','email'=>'before@example.test','phone_number'=>'8000000033','is_active'=>1]);
+        $this->actingAs($admin)->post('/client-edit/'.$client->id, [
+            'first_name'=>'After', 'last_name'=>'Test', 'email'=>'after@example.test', 'phone_number'=>'8000000034',
+        ])->assertRedirect('/client-list');
+        $this->assertDatabaseHas('customers', ['id'=>$client->id, 'first_name'=>'After', 'email'=>'after@example.test']);
+        $this->get('/client-edit/999999')->assertNotFound();
+    }
     use RefreshDatabase;
 
     public function test_superadmin_can_set_and_update_a_staff_password()
