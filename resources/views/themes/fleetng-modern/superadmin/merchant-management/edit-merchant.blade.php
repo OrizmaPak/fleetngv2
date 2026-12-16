@@ -121,7 +121,7 @@
                 
                 <div class="col-sm-9 offset-sm-3">
                   <button type="submit" class="btn btn-primary mr-1">Update</button>
-                  <a href="{{ route('user-list') }}" class="btn btn-danger mr-1">Cancel</a>
+                  <a href="{{ route('merchant-list') }}" class="btn btn-danger mr-1">Cancel</a>
                 </div>
               </div>
           </form>
