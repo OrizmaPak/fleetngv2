@@ -58,7 +58,7 @@ $login_pin = substr((mt_rand()), 0, 4);
                 <div class="col-12">
                   <div class="form-group row">
                     <div class="col-sm-3 col-form-label">
-                      <label for="slider_image_head_two">Merchantc*</label>
+                      <label for="slider_image_head_two">Merchant*</label>
                     </div>
                     <div class="col-sm-9">  
                     <select class="form-control" name="merchant" id="merchant" 

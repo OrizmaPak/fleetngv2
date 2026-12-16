@@ -212,6 +212,7 @@ return [
   "Refund Policy" => "Refund Policy",
   "Privacy Policy" => "Privacy Policy",
   "Terms & Condittions" => "Terms & Condittions",
+  "Terms & Conditions" => "Terms & Conditions",
   "Expenses" => "Expenses",
   
 ];

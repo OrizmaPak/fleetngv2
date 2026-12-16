@@ -70,3 +70,32 @@ These checks do not establish complete production functionality; outstanding che
 - Nglo PASS: Active Users opens with Active selected and active user records displayed. Active and inactive filtering were also verified in isolated automated tests.
 - Nglo PASS: Editing a nonexistent client displays 404 Not Found.
 - Test suites: FrontendMigrationTest 8 tests/277 assertions; StaffAccessTest 9 tests/28 assertions; StaffSubmissionTest 7 tests/49 assertions.
+
+## 16 December 2026 — User Management, Driver Management, Policies and Change Password
+
+Live checks used the existing superadmin session and did not submit changes to production data or policy text. Create/edit and password submissions below were tested in an isolated test database.
+
+### User Management
+- Nglo PASS: list, add form, staff detail, edit form and name search open and return matching staff. Add and edit forms provide password fields.
+- ISOLATED PASS: staff account creation and password update save a usable password.
+- FINDING: Nglo search shows two active staff records using orevaorior@gmail.com. No records were merged or removed; duplicate emails can make the account selected at login ambiguous and need owner review.
+- Corrected the “Merchantc” label in the add form.
+
+### Driver Management
+- Nglo PASS: list, add, detail and edit pages open; typing a vehicle ID filters the list to the matching driver.
+- ISOLATED PASS: driver create and edit save with tracking sync disabled; vehicle filter returns only matching drivers. Production provider synchronization has not been exercised.
+- FINDING: Provider-enabled driver synchronization includes hard-coded provider account parameters in legacy code; real Zypsa integration and synchronization must be reviewed and tested with valid provider access before claiming end-to-end tracking works.
+
+### Refund Policy
+- Nglo PASS: editor opens. ISOLATED PASS: save creates content and public refund page displays it; non-superadmin staff cannot save the policy.
+
+### Privacy Policy
+- Nglo PASS: editor opens. ISOLATED PASS: save creates content and public privacy page displays it.
+
+### Terms and Conditions
+- Nglo PASS: editor opens. ISOLATED PASS: save creates content and public terms page displays it. Fixed navigation translation displaying locale.Terms & Conditions.
+
+### Change Password
+- Nglo PASS: form opens. ISOLATED PASS: wrong current password and mismatched confirmation are rejected; valid change updates the password. No production password was changed.
+
+Policy create/update now saves the title with the correct database field name. Automated suites: SuperadminReviewTest 6 tests/31 assertions, StaffSubmissionTest 7 tests/49 assertions, StaffAccessTest 9 tests/28 assertions. No production destructive actions or live policy changes were performed; production submissions, pagination over multiple pages, and provider synchronization remain unverified.

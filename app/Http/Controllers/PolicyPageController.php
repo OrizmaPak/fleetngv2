@@ -12,7 +12,7 @@ class PolicyPageController extends Controller
         if($request->isMethod('post')){
             $data = [
               "name" => "Refund Policy",
-              "Title" => "Refund Policy",
+              "title" => "Refund Policy",
               "contents" => $request->body,
             ];
 
@@ -32,7 +32,7 @@ class PolicyPageController extends Controller
         if($request->isMethod('post')){
             $data = [
               "name" => "Privacy Policy",
-              "Title" => "Privacy Policy",
+              "title" => "Privacy Policy",
               "contents" => $request->body,
             ];
 
@@ -52,7 +52,7 @@ class PolicyPageController extends Controller
         if($request->isMethod('post')){
             $data = [
               "name" => "Terms & Conditions",
-              "Title" => "Terms & Conditions",
+              "title" => "Terms & Conditions",
               "contents" => $request->body,
             ];
 
