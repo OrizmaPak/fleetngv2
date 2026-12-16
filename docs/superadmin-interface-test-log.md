@@ -63,3 +63,10 @@ These checks do not establish complete production functionality; outstanding che
 - FIXED: A missing client edit target now returns 404 instead of dereferencing a missing record.
 - ISOLATED PASS: Superadmin client editing persists changes; missing client returns 404. Merchant creation and editing persist changes; existing isolated checks cover merchant status and soft deletion and client status permissions. No live records were changed in these mutation tests.
 - STILL NOT VERIFIED ON PRODUCTION: actual create/edit submissions, status changes, deletion, and multi-page pagination. The production list has too few records for a multi-page check.
+
+### Deployed follow-up verification
+
+- cPanel Update from Remote reported success and checked out commit 1458821 in /home/nglohitech/public_html/fleetngv2.
+- Nglo PASS: Active Users opens with Active selected and active user records displayed. Active and inactive filtering were also verified in isolated automated tests.
+- Nglo PASS: Editing a nonexistent client displays 404 Not Found.
+- Test suites: FrontendMigrationTest 8 tests/277 assertions; StaffAccessTest 9 tests/28 assertions; StaffSubmissionTest 7 tests/49 assertions.
