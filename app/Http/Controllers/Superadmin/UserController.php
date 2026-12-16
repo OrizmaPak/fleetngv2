@@ -60,10 +60,10 @@ class UserController extends Controller
         })
 
         ->addColumn('name', function ($data) {
-          return '<a href="' . route('view-user', $data->id) . '" class="mr-1">' . $data->first_name . ' ' . $data->last_name . '</a>';
+          return '<a href="' . route('superadmin-view-user', $data->id) . '" class="mr-1">' . $data->first_name . ' ' . $data->last_name . '</a>';
         })
         ->addColumn('email', function ($data) {
-          return '<a href="' . route('view-user', $data->id) . '" class="mr-1">' . $data->email . '</a>';
+          return '<a href="' . route('superadmin-view-user', $data->id) . '" class="mr-1">' . $data->email . '</a>';
         })
 
         ->addColumn('role', function ($data) {
@@ -98,7 +98,7 @@ class UserController extends Controller
             $lock_icon = '<a href="javascript:void(0)" class="mr-1" onclick="enableactive(' . $data->id . ',1)"><i class="fas fa-lock"></i></a>';
           }
 
-          $btn = '<a href="' . route('edit-user', $data->id) . '" class="mr-1"><i class="fas fa-pen"></i></a>' . $lock_icon . '
+          $btn = '<a href="' . route('superadmin-edit-user', $data->id) . '" class="mr-1"><i class="fas fa-pen"></i></a>' . $lock_icon . '
                   <a style="color: #7367f0;" class="mr-1" data-toggle="modal" onclick="get_delete_id(' . $data->id . ')" data-target="#deleteSliderConfirm"><i class="fas fa-trash-alt"></a>';
           return $btn;
         })
@@ -136,10 +136,10 @@ class UserController extends Controller
 
       ->addColumn('name', function ($data) {
 
-        return '<a href="' . route('view-user', $data->id) . '" class="mr-1">' . $data->first_name . ' ' . $data->last_name . '</a>';
+        return '<a href="' . route('superadmin-view-user', $data->id) . '" class="mr-1">' . $data->first_name . ' ' . $data->last_name . '</a>';
       })
       ->addColumn('email', function ($data) {
-        return '<a href="' . route('view-user', $data->id) . '" class="mr-1">' . $data->email . '</a>';
+        return '<a href="' . route('superadmin-view-user', $data->id) . '" class="mr-1">' . $data->email . '</a>';
       })
 
       ->addColumn('role', function ($data) {
@@ -171,7 +171,7 @@ class UserController extends Controller
           $lock_icon = '<a href="javascript:void(0)" class="mr-1" onclick="enableactive(' . $data->id . ',1)"><i class="fas fa-lock"></i></a>';
         }
 
-        $btn = '<a href="' . route('edit-user', $data->id) . '" class="mr-1"><i class="fas fa-pen"></i></a>' . $lock_icon . '
+        $btn = '<a href="' . route('superadmin-edit-user', $data->id) . '" class="mr-1"><i class="fas fa-pen"></i></a>' . $lock_icon . '
               <a style="color: #7367f0;" class="mr-1" data-toggle="modal" onclick="get_delete_id(' . $data->id . ')" data-target="#deleteSliderConfirm"><i class="fas fa-trash-alt"></a>';
         return $btn;
       })
@@ -256,7 +256,7 @@ class UserController extends Controller
         return redirect(route('user-list'))->with('success', $user_update['message']);
       } else {
         Session::flash('fail', $user_update['message']);
-        return redirect(route('edit-user', $id));
+        return redirect(route('superadmin-edit-user', $id));
       }
     } else {
 

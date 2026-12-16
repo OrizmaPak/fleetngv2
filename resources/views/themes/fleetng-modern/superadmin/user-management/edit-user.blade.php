@@ -44,7 +44,7 @@
         @endif
         <br>
         <div class="card-body">
-          <form class="form form-horizontal" method="POST" action="{{ route('edit-user',$user_details['id']) }}" enctype="multipart/form-data">
+          <form class="form form-horizontal" method="POST" action="{{ route('superadmin-edit-user',$user_details['id']) }}" enctype="multipart/form-data">
             @csrf
             <div class="row">
               <div class="col-12">
