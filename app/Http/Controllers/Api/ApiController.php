@@ -819,10 +819,13 @@ class ApiController extends Controller
         $today_date = date('M d, Y');
         $data = array('email' => $email, 'name' => $name, 'url' => $url, 'today_date' => $today_date, 'user_type' => $data['user_type'], 'is_payment_user' => $data['is_payment_user'], 'subject' => $data['is_payment_user'] == 1 ? 'fleetNG | Your Payment User Account has been Created' : 'fleetNG | Your User Account has been Created');
 
-        Mail::send('mails.reset-password', $data, function ($message) use ($data) //Send Mail
-        {
-          $message->to($data['email'])->subject($data['subject']);
-        });
+        try {
+          Mail::send('mails.reset-password', $data, function ($message) use ($data) {
+            $message->to($data['email'])->subject($data['subject']);
+          });
+        } catch (\Throwable $error) {
+          report($error);
+        }
 
         $response['success'] = true;
         $response['message'] = "Success! User added successfully.";

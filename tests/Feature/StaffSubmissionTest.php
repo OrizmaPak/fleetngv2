@@ -17,6 +17,18 @@ class StaffSubmissionTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_superadmin_can_set_and_update_a_staff_password()
+    {
+        Mail::fake();
+        $admin = User::create(['first_name'=>'Admin','email'=>'staff-admin@example.test','user_type'=>1,'is_active'=>1]);
+        $data = ['first_name'=>'Staff','last_name'=>'Test','email'=>'staff-new@example.test','phone'=>'8000000123','password'=>'InitialPassword123!','password_confirmation'=>'InitialPassword123!'];
+        $this->actingAs($admin)->post('/superadmin/user/add', $data)->assertRedirect();
+        $staff = User::where('email', $data['email'])->firstOrFail();
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check($data['password'], $staff->password));
+        $this->post('/superadmin/user/edit/'.$staff->id, array_merge($data, ['password'=>'UpdatedPassword123!', 'password_confirmation'=>'UpdatedPassword123!']))->assertRedirect();
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('UpdatedPassword123!', $staff->fresh()->password));
+    }
+
     public function test_trip_form_submission_saves_costs_and_rejects_foreign_driver()
     {
         $user = User::create(['first_name'=>'Company','email'=>'trip@example.test','user_type'=>3,'is_active'=>1]);

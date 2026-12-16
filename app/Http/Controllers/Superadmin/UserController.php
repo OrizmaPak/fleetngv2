@@ -189,6 +189,7 @@ class UserController extends Controller
         "first_name" => 'required',
         "email" => 'required|email',
         "phone" => 'required',
+        "password" => 'required|string|min:8|max:128|confirmed',
       ]);
 
 
@@ -202,7 +203,7 @@ class UserController extends Controller
         'email' => $request->email,
         'merchant_assigned' => $request->merchant,
         'is_payment_user' => $request->payment_user ? 1 : 0,
-        'password' => $this->generatePassword()
+        'password' => $request->password
       ];
 
       $add_user_data = FrontModel::callPostCurl($url, $params);
@@ -239,6 +240,7 @@ class UserController extends Controller
   public function edit_user(Request $request, $id)
   {
     if ($request->isMethod('post')) {
+      $request->validate(['password'=>'nullable|string|min:8|max:128|confirmed']);
       $url = $this->api_url . "update-user-detail";
 
       $params          = [
@@ -253,6 +255,13 @@ class UserController extends Controller
       $user_update = FrontModel::callPostCurl($url, $params);
 
       if ($user_update['success']) {
+        if ($request->filled('password')) {
+          $target = \App\Models\User::where('user_type', 3)->findOrFail($id);
+          \Illuminate\Support\Facades\DB::transaction(function () use ($target, $request) {
+            $target->forceFill(['password'=>bcrypt($request->password), 'token'=>null, 'remember_token'=>\Illuminate\Support\Str::random(60)])->save();
+            \Illuminate\Support\Facades\DB::table('password_resets')->where('email', $target->email)->delete();
+          });
+        }
         return redirect(route('user-list'))->with('success', $user_update['message']);
       } else {
         Session::flash('fail', $user_update['message']);

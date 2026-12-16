@@ -136,6 +136,8 @@ $login_pin = substr((mt_rand()), 0, 4);
                   </div>
                 </div>
                 
+                <div class="col-12"><div class="form-group row"><div class="col-sm-3 col-form-label"><label for="staff-password">Password</label></div><div class="col-sm-9"><input type="password" id="staff-password" name="password" class="form-control" minlength="8" maxlength="128" autocomplete="new-password" required><small>At least 8 characters.</small></div></div></div>
+                <div class="col-12"><div class="form-group row"><div class="col-sm-3 col-form-label"><label for="staff-password-confirmation">Confirm password</label></div><div class="col-sm-9"><input type="password" id="staff-password-confirmation" name="password_confirmation" class="form-control" minlength="8" maxlength="128" autocomplete="new-password" required></div></div></div>
                 <div class="col-sm-9 offset-sm-3">
                   <button type="submit" class="btn btn-primary mr-1">Add</button>
                   <a href="{{ route('user-list') }}" class="btn btn-danger mr-1">Cancel</a>
